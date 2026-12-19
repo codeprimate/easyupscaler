@@ -23,7 +23,7 @@ OCRAI_REPO_FALLBACK_ORDER = (
 
 OCRAI_VISION_UNAVAILABLE_ERROR = (
     "Error: llama-cpp-python vision support is unavailable. "
-    "Reinstall easyupscaler or use a build with Qwen25VLChatHandler support."
+    "Install the ocrai extra: pip install 'easyupscaler[ocrai] @ git+https://github.com/codeprimate/easyupscaler.git'"
 )
 
 

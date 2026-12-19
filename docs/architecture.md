@@ -385,12 +385,12 @@ Activate the desired Python (system or venv) before `make install` to control wh
 | `torch` | Inference runtime (lazy import) |
 | `spandrel` | Load and run upscaler weights (lazy import) |
 | `numpy` | Array interchange between I/O and backend |
-| `llama-cpp-python` | VLM OCR via `--ocrai` (lazy import; vision handler required) |
+| `llama-cpp-python` | VLM OCR via `--ocrai` (optional `ocrai` extra; lazy import; vision handler required) |
 | `pytesseract` | Default document OCR via Tesseract |
 
 Versions are pinned in `pyproject.toml`. No HTTP client in MVP.
 
-`spandrel-extra-arches` is a runtime dependency (always installed; see product decisions).
+`spandrel-extra-arches` is a runtime dependency (always installed). `easyupscaler/extra_arches.py` registers it once; if it fails to import (newer torch dropped `torch.jit.script`), a warning prints and core architectures still load ([ADR-024](./adr/024-optional-llama-tolerant-extra-arches.md)). Library callers can pass `SpandrelBackend(path, extra_arches=False)`.
 
 Dev dependency group (via uv): `pytest`, `ruff`, `mypy`, plus stubs as needed.
 

@@ -338,18 +338,19 @@ Trade-offs: ~4.1 GB first-run download, higher RAM use (~5–6 GB loaded), and e
 
 ### 6.2 Dependency
 
-Add to `[project.dependencies]` in `pyproject.toml`:
+`llama-cpp-python` is the optional `ocrai` extra in `pyproject.toml` ([ADR-024](./adr/024-optional-llama-tolerant-extra-arches.md)):
 
 ```toml
-"llama-cpp-python>=0.3",
+[project.optional-dependencies]
+ocrai = ["llama-cpp-python>=0.3"]
 ```
 
-This is a **hard dependency** (installed with every `easyupscaler` install). The package must include vision support (`Qwen25VLChatHandler`). Import `llama_cpp` and handlers **lazily** when `--ocrai` is active — not at CLI startup ([ADR-008](./adr/008-lazy-torch-imports.md)).
+A plain install leaves it out. The package must include vision support (`Qwen25VLChatHandler`). Import `llama_cpp` and handlers **lazily** when `--ocrai` is active — not at CLI startup ([ADR-008](./adr/008-lazy-torch-imports.md)).
 
 If the installed wheel lacks vision handlers or fails to import when `--ocrai` is requested, abort the entire job before inference:
 
 ```
-Error: llama-cpp-python vision support is unavailable. Reinstall easyupscaler or use a build with Qwen25VLChatHandler support.
+Error: llama-cpp-python vision support is unavailable. Install the ocrai extra: pip install 'easyupscaler[ocrai] @ git+https://github.com/codeprimate/easyupscaler.git'
 ```
 
 ### 6.3 Managed model catalog
@@ -468,8 +469,8 @@ The current contract runs **one image per `create_chat_completion` call**. `Ocra
 ### 6.8 pyproject.toml addition
 
 ```toml
-# pyproject.toml [project.dependencies] — add:
-"llama-cpp-python>=0.3",
+# pyproject.toml — optional extra (ADR-024):
+[project.optional-dependencies]
+ocrai = ["llama-cpp-python>=0.3"]
 ```
-
-No optional extra. Platform-specific wheel selection is documented in README (CPU vs Metal/CUDA builds as needed).
+ Platform-specific wheel selection is documented in README (CPU vs Metal/CUDA builds as needed).

@@ -21,9 +21,11 @@ dependencies = [
     "scikit-image>=0.22",
     "pillow-heif>=0.16",
     "pytesseract>=0.3",
-    "llama-cpp-python>=0.3",
     "pyyaml>=6",
 ]
+
+[project.optional-dependencies]
+ocrai = ["llama-cpp-python>=0.3"]
 
 [project.urls]
 Homepage = "https://github.com/codeprimate/easyupscaler"
@@ -41,6 +43,7 @@ dev = [
     "ruff",
     "types-Pillow",
     "pytest-cov",
+    "llama-cpp-python>=0.3",
 ]
 
 [tool.hatch.build.targets.wheel]

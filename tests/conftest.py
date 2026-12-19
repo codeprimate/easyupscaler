@@ -3,6 +3,14 @@ from pathlib import Path
 import pytest
 
 from easyupscaler.config import paths as paths_module
+from easyupscaler.extra_arches import reset_extra_arches
+
+
+@pytest.fixture(autouse=True)
+def fresh_extra_arches() -> None:
+    reset_extra_arches()
+    yield
+    reset_extra_arches()
 
 
 @pytest.fixture

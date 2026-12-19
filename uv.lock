@@ -211,7 +211,6 @@ name = "easyupscaler"
 version = "0.2.1"
 source = { editable = "." }
 dependencies = [
-    { name = "llama-cpp-python" },
     { name = "numpy" },
     { name = "pillow" },
     { name = "pillow-heif" },
@@ -226,8 +225,14 @@ dependencies = [
     { name = "typer" },
 ]
 
+[package.optional-dependencies]
+ocrai = [
+    { name = "llama-cpp-python" },
+]
+
 [package.dev-dependencies]
 dev = [
+    { name = "llama-cpp-python" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -238,7 +243,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "llama-cpp-python", specifier = ">=0.3" },
+    { name = "llama-cpp-python", marker = "extra == 'ocrai'", specifier = ">=0.3" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pillow", specifier = ">=10" },
     { name = "pillow-heif", specifier = ">=0.16" },
@@ -252,9 +257,11 @@ requires-dist = [
     { name = "torch", specifier = ">=2.3" },
     { name = "typer", specifier = ">=0.12" },
 ]
+provides-extras = ["ocrai"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "llama-cpp-python", specifier = ">=0.3" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "pytest-cov" },

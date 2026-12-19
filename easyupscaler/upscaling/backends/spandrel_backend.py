@@ -4,15 +4,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from easyupscaler.extra_arches import ensure_extra_arches
 from easyupscaler.upscaling.tiling import tiled_upscale
 
 
 class SpandrelBackend:
-    def __init__(self, weights_path: Path) -> None:
-        import spandrel_extra_arches
-
-        spandrel_extra_arches.install()
-
+    def __init__(self, weights_path: Path, *, extra_arches: bool = True) -> None:
+        if extra_arches:
+            ensure_extra_arches()
 
         self._weights_path = weights_path
         self._device = self._select_device()

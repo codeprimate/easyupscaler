@@ -4,26 +4,15 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from easyupscaler.extra_arches import ensure_extra_arches
 from easyupscaler.upscaling.tiling import stream_tiled_ndarray
-
-_extra_arches_installed = False
-
-
-def _ensure_extra_arches() -> None:
-    global _extra_arches_installed
-    if _extra_arches_installed:
-        return
-    import spandrel_extra_arches
-
-    spandrel_extra_arches.install()
-    _extra_arches_installed = True
 
 
 class SpandrelDenoiseBackend:
     """Shared Spandrel load/device/MPS logic for 1× denoise models."""
 
     def __init__(self, weights_path: Path) -> None:
-        _ensure_extra_arches()
+        ensure_extra_arches()
 
         self._weights_path = weights_path
         self._device = self._select_device()

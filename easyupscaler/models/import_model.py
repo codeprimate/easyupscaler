@@ -102,9 +102,9 @@ def _find_entry(registry: ModelRegistry, name: str) -> ModelEntry | None:
 
 
 def _load_descriptor(path: Path):
-    import spandrel_extra_arches
+    from easyupscaler.extra_arches import ensure_extra_arches
 
-    spandrel_extra_arches.install()
+    ensure_extra_arches()
 
     import torch
     from spandrel import ModelLoader

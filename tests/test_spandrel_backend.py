@@ -124,7 +124,7 @@ def _build_mps_backend_for_retry_tests(
     loader_cls = MagicMock()
     loader_cls.return_value.load_from_file.return_value = FakeLoadedModel()
     monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
-    monkeypatch.setattr("spandrel_extra_arches.install", lambda: None)
+    monkeypatch.setattr("spandrel_extra_arches.install", lambda **_: None)
     monkeypatch.setattr("spandrel.ModelLoader", loader_cls)
 
     backend = SpandrelBackend(weights_path)
@@ -210,3 +210,16 @@ def test_upscale_retries_on_not_implemented_error(
 
     assert output.shape == (16, 16, 3)
     assert attempts["count"] == 2
+
+
+def test_extra_arches_false_skips_the_extra_registry(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    weights_path = tmp_path / "model.pth"
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: False)
+    with patch("spandrel_extra_arches.install") as install_mock:
+        with patch("spandrel.ModelLoader") as loader_cls:
+            loader_cls.return_value.load_from_file.return_value = FakeLoadedModel()
+            SpandrelBackend(weights_path, extra_arches=False)
+    install_mock.assert_not_called()

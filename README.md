@@ -14,6 +14,12 @@ You need **Python 3.13+** on your PATH as `python3`.
 pip install git+https://github.com/codeprimate/easyupscaler.git
 ```
 
+For `--ocrai` document Markdown, add the `ocrai` extra (it builds llama.cpp, which needs a C++ compiler):
+
+```bash
+pip install "easyupscaler[ocrai] @ git+https://github.com/codeprimate/easyupscaler.git"
+```
+
 That installs the `easyupscaler` command into whatever environment `pip` belongs to (system Python, Homebrew, or an active venv). Use `python3 -m pip install …` if `pip` is not on your PATH.
 
 First upscale or denoise run loads PyTorch — expect a few seconds of startup. Listing or managing models stays fast.
